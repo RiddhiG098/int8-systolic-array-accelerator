@@ -1,0 +1,5 @@
+*.vcd
+sim
+sim_*
+__pycache__/
+venv/
