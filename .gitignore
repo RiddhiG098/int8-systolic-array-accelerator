@@ -3,3 +3,4 @@ sim
 sim_*
 __pycache__/
 venv/
+data/
