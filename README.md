@@ -69,7 +69,8 @@ To regenerate the Python side:
 
 ```
 python3 -m venv venv && source venv/bin/activate
-pip install torch torchvision numpy matplotlib --index-url https://download.pytorch.org/whl/cpu
+pip install torch torchvision numpy --index-url https://download.pytorch.org/whl/cpu
+pip install matplotlib
 python python/train.py
 python python/golden_model.py
 python python/export_vectors.py
