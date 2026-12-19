@@ -1,0 +1,27 @@
+
+3. Printing statistics.
+
+=== pe ===
+
+   Number of wires:                607
+   Number of wire bits:            711
+   Number of public wires:           7
+   Number of public wire bits:      66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                693
+     $_ANDNOT_                     163
+     $_AND_                         61
+     $_AOI3_                        63
+     $_DFF_P_                       48
+     $_MUX_                          1
+     $_NAND_                        23
+     $_NOR_                         21
+     $_NOT_                         36
+     $_OAI3_                        23
+     $_ORNOT_                       13
+     $_OR_                          31
+     $_XNOR_                        60
+     $_XOR_                        150
+

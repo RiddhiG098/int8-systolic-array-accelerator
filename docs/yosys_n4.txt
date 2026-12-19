@@ -1,0 +1,27 @@
+
+5. Printing statistics.
+
+=== systolic_array ===
+
+   Number of wires:              10361
+   Number of wire bits:          12121
+   Number of public wires:         114
+   Number of public wire bits:    1874
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10951
+     $_ANDNOT_                    2540
+     $_AND_                        963
+     $_AOI3_                       995
+     $_DFF_P_                      704
+     $_MUX_                         16
+     $_NAND_                       381
+     $_NOR_                        346
+     $_NOT_                        547
+     $_OAI3_                       374
+     $_ORNOT_                      219
+     $_OR_                         499
+     $_XNOR_                       969
+     $_XOR_                       2398
+
