@@ -80,7 +80,7 @@ python python/export_vectors.py
 
 - The testbench plays the role of the controller (tile sequencing, reset, skewed feeding). A hardware controller is not implemented yet.
 - Verification covers 100 test images. The Python golden model is evaluated on all 10,000.
-- Simulation only (Icarus Verilog). No synthesis, area, timing or power results yet.
+- Simulation (Icarus Verilog) plus generic synthesis (Yosys). No place-and-route, timing or power results yet.
 - No on-chip memory model: weights and activations are read from hex files.
 
 ## Possible next steps
@@ -88,3 +88,18 @@ python python/export_vectors.py
 - Hardware controller (state machine) for tile sequencing
 - Synthesis and place-and-route (Yosys, OpenLane) for area and timing
 - Weight-stationary dataflow comparison, INT4 mixed precision
+
+
+## Synthesis results (Yosys, generic gates)
+
+Synthesized with Yosys (`synth -flatten`, generic gate library). Cells are generic gates and flip-flops, not silicon area. Reports are in `docs/yosys_*.txt`.
+
+| Array | PEs | Cells | Cells per PE | Clocks per image | Cells x clocks per image (millions) |
+|---|---|---|---|---|---|
+| 2x2 | 4 | 2,705 | 676 | 12,778 | 34.6 |
+| 4x4 | 16 | 10,951 | 684 | 3,222 | 35.3 |
+| 8x8 | 64 | 44,041 | 688 | 852 | 37.5 |
+
+- Size grows linearly with PEs (about 680 generic cells per PE).
+- The 4x4 array has 704 flip-flops. This matches the estimate: 48 per PE x 16 PEs = 768, minus 64 unused edge registers that synthesis removes.
+- Cells x clocks stays nearly constant, so speed scales almost in proportion to size.
